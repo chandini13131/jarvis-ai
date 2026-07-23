@@ -1,0 +1,19 @@
+venv/
+__pycache__/
+*.pyc
+.env
+.vscode/
+.idea/
+
+# Voice recordings
+data/*.wav
+data/voices/
+data/profile/
+
+# Downloaded models
+pretrained_models/
+
+# Temporary test files
+test_import.py
+test_speechbrain.py
+test_tts.py
