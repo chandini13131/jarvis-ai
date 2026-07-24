@@ -2,10 +2,11 @@ from voice.speech_to_text import get_command
 from voice.text_to_speech import speak
 from commands.browser import search_google
 from commands.system import get_current_time
-from commands.browser import (
-    search_google,
-    open_youtube,
-    search_youtube,
+from commands.system import get_current_time, get_current_date
+from commands.system import (
+    get_current_time,
+    get_current_date,
+    take_screenshot,
 )
 
 text = get_command().lower()
@@ -56,6 +57,16 @@ elif "search youtube for" in text:
 elif "time" in text:
     current_time = get_current_time()
     speak(f"The current time is {current_time}.")
+
+elif "date" in text or "today" in text:
+    today = get_current_date()
+    speak(f"Today is {today}.")
+
+elif "take screenshot" in text or "take a screenshot" in text:
+    speak("Taking screenshot.")
+    path = take_screenshot()
+    speak("Screenshot saved successfully.")
+    print("Saved at:", path)
 
 else:
     speak("Sorry, I don't know that command.")
