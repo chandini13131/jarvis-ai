@@ -17,3 +17,6 @@ pretrained_models/
 test_import.py
 test_speechbrain.py
 test_tts.py
+
+# Screenshots
+screenshots/
